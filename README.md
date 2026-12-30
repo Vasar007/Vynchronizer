@@ -4,7 +4,7 @@ Programmatically syncronize all of your files across local, cloud or any other s
 
 ## Dependencies
 
-Target .NET Standard versions is 2.1 for libraries. Version of C# is 9.0, version of F# is 5.0.
+The console app and library target .NET 10 and use F# 10.
 
 ## License information
 

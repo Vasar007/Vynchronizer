@@ -3,7 +3,6 @@
 open CommandLine
 
 
-[<Struct>]
 type public TestCaseArg =
     | Comparing = 0
     | Copying = 1

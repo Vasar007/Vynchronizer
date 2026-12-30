@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.configuration }}, x64)
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+    defaults:
+      run:
+        working-directory: Vynchronizer
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore dependencies
+        run: dotnet restore Vynchronizer.sln -p:Platform=x64
+      - name: Build solution
+        run: dotnet build Vynchronizer.sln --no-restore -p:Platform=x64 -c ${{ matrix.configuration }}
+      - name: Check that the CLI copies the file
+        working-directory: Vynchronizer/Applications/Vynchronizer.ConsoleApp/bin/x64/${{ matrix.configuration }}/net10.0
+        run: |
+          Set-Content 1.txt 'New content'
+          Set-Content 2.txt 'Old content'
+          $expected = (Get-FileHash 1.txt).Hash
+          '' | dotnet Vynchronizer.ConsoleApp.dll test -c Copying
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash 2.txt).Hash -ne $expected) {
+            throw 'The target does not match the source.'
+          }

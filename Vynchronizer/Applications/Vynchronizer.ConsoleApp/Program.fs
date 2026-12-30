@@ -76,5 +76,6 @@ let private main args =
                 ExitCodes.failExitCode
     finally
         printfn "Vynchronizer stopped."
-        printfn "Press any key to close this window..."
-        Console.ReadKey() |> ignore
+        if not Console.IsInputRedirected then
+            printfn "Press any key to close this window..."
+            Console.ReadKey() |> ignore
