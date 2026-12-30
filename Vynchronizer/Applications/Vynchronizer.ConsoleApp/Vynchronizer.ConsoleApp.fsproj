@@ -24,10 +24,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="1.txt">
+    <None Include="1.txt" Condition="Exists('1.txt')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="2.txt">
+    <None Include="2.txt" Condition="Exists('2.txt')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

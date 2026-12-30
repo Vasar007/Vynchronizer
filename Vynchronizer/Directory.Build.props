@@ -4,10 +4,10 @@
   <PropertyGroup>
     <AppPlatforms>x64</AppPlatforms>
     <AppConfigurations>Debug;Release</AppConfigurations>
-    <AppTargetFramework>net6.0</AppTargetFramework>
-    <LibararyTargetFrameworks>net6.0</LibararyTargetFrameworks>
-    <TestTargetFrameworks>net6.0</TestTargetFrameworks>
-    <FSharpLangVersion>5.0</FSharpLangVersion>
+    <AppTargetFramework>net10.0</AppTargetFramework>
+    <LibararyTargetFrameworks>$(AppTargetFramework)</LibararyTargetFrameworks>
+    <TestTargetFrameworks>$(AppTargetFramework)</TestTargetFrameworks>
+    <FSharpLangVersion>10.0</FSharpLangVersion>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
 

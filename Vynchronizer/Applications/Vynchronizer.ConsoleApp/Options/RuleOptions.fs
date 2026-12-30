@@ -5,18 +5,15 @@ open Vynchronizer.Core.Resource
 open Vynchronizer.Core.Target
 
 
-[<Struct>]
 type public ResourceStorageArg =
     | UnknownStorage = 0
     | LocalFileSystem = 1
     | GoogleDrive = 2
 
-[<Struct>]
 type public ConflictResolutionPolicyArg =
     | ReplaceAll = 0
     | ReplaceIfNewer = 1
 
-[<Struct>]
 type public ScheduleTypeArg =
     | Second = 0
     | Minute = 1
